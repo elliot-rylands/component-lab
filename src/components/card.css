@@ -1,0 +1,30 @@
+.card {
+  background: var(--base-white);
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.card__header {
+  padding: 16px 20px 0;
+}
+.card__title {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--gray-800);
+}
+.card__subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: var(--gray-600);
+}
+.card__body {
+  padding: 16px 20px;
+}
+.card__footer {
+  padding: 12px 20px;
+  border-top: 1px solid var(--gray-100);
+  background: var(--gray-50);
+  font-size: 14px;
+}

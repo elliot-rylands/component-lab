@@ -4,6 +4,9 @@ import Toggle from './components/Toggle';
 import Input from './components/Input';
 import Checkbox from './components/Checkbox';
 import Badge, { COLORS as BADGE_COLORS } from './components/Badge';
+import Textarea from './components/Textarea';
+import Select from './components/Select';
+import Card from './components/Card';
 import './App.css';
 
 const SIZES = ['sm', 'md', 'lg', 'xl', '2xl'];
@@ -263,6 +266,53 @@ export default function App() {
               <Badge color={color}>{color}</Badge>
             </button>
           ))}
+        </div>
+      </section>
+
+      <section className="lab__section">
+        <h2 className="lab__section-title">Textareas</h2>
+        <p className="lab__section-note">Multi-line inputs. Click to copy.</p>
+        <div className="lab__grid">
+          <button type="button" className="lab__cell" onClick={() => void copy(`<Textarea label="Description" placeholder="Tell us more" />`)}>
+            <span className="lab__cell-label">default</span>
+            <Textarea label="Description" placeholder="Tell us more" />
+          </button>
+          <button type="button" className="lab__cell" onClick={() => void copy(`<Textarea label="Notes" error="Required" />`)}>
+            <span className="lab__cell-label">error</span>
+            <Textarea label="Notes" error="Required" />
+          </button>
+        </div>
+      </section>
+
+      <section className="lab__section">
+        <h2 className="lab__section-title">Selects</h2>
+        <p className="lab__section-note">Native selects with labels. Click to copy.</p>
+        <div className="lab__grid">
+          <button type="button" className="lab__cell" onClick={() => void copy(`<Select label="Role" options={["Designer", "Engineer", "PM"]} />`)}>
+            <span className="lab__cell-label">default</span>
+            <Select label="Role" options={["Designer", "Engineer", "PM"]} />
+          </button>
+          <button type="button" className="lab__cell" onClick={() => void copy(`<Select label="Status" error="Please choose" />`)}>
+            <span className="lab__cell-label">error</span>
+            <Select label="Status" error="Please choose" options={["Active", "Paused"]} />
+          </button>
+        </div>
+      </section>
+
+      <section className="lab__section">
+        <h2 className="lab__section-title">Cards & Surfaces</h2>
+        <p className="lab__section-note">Basic card surface. Click to copy.</p>
+        <div className="lab__grid">
+          <button type="button" className="lab__cell" onClick={() => void copy(`<Card title="Project" subtitle="Updated today">Content here</Card>`)}>
+            <Card title="Component Lab" subtitle="Figma buttons that click">
+              <p style={{margin:0, fontSize:14, color:'var(--gray-600)'}}>Live preview surface.</p>
+            </Card>
+          </button>
+          <button type="button" className="lab__cell" onClick={() => void copy(`<Card title="Stats" footer="Last 7 days">...</Card>`)}>
+            <Card title="Usage" footer="Updated just now">
+              <p style={{margin:0, fontSize:14}}>12 components</p>
+            </Card>
+          </button>
         </div>
       </section>
 
