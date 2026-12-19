@@ -205,7 +205,7 @@ export default function Lookbook() {
   }
 
   return (
-    <div className="lb" style={tokens}>
+    <div className="lb" data-pattern={patternId} style={tokens}>
       <aside className="lb__sidebar">
         <div className="lb__brand">
           <span className="lb__eyebrow">ELLIOT-RYLANDS</span>
