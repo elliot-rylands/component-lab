@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef } from 'react';
 import Button from './components/Button';
 import Input from './components/Input';
 import Checkbox from './components/Checkbox';
@@ -10,149 +10,62 @@ import Toggle from './components/Toggle';
 import './Lookbook.css';
 
 const COMPONENTS = [
-  {
-    id: 'button',
-    name: 'Button',
-    component: Button,
-    defaults: { hierarchy: 'primary', size: 'md', children: 'Button CTA' },
-    controls: [
-      { key: 'hierarchy', type: 'select', options: ['primary', 'secondary-gray', 'secondary-color', 'tertiary-gray', 'link-color'] },
-      { key: 'size', type: 'select', options: ['sm', 'md', 'lg', 'xl'] },
-      { key: 'children', type: 'text', label: 'Label' },
-      { key: 'destructive', type: 'checkbox' },
-      { key: 'disabled', type: 'checkbox' },
-    ],
-  },
-  {
-    id: 'input',
-    name: 'Input',
-    component: Input,
-    defaults: { size: 'md', label: 'Email', placeholder: 'you@example.com' },
-    controls: [
-      { key: 'size', type: 'select', options: ['sm', 'md', 'lg'] },
-      { key: 'label', type: 'text' },
-      { key: 'placeholder', type: 'text' },
-      { key: 'hint', type: 'text' },
-      { key: 'error', type: 'text' },
-      { key: 'disabled', type: 'checkbox' },
-    ],
-  },
-  {
-    id: 'textarea',
-    name: 'Textarea',
-    component: Textarea,
-    defaults: { label: 'Description', placeholder: 'Tell us more' },
-    controls: [
-      { key: 'label', type: 'text' },
-      { key: 'placeholder', type: 'text' },
-      { key: 'hint', type: 'text' },
-      { key: 'error', type: 'text' },
-      { key: 'rows', type: 'number' },
-    ],
-  },
-  {
-    id: 'select',
-    name: 'Select',
-    component: Select,
-    defaults: { label: 'Role', options: ['Designer', 'Engineer', 'PM'] },
-    controls: [
-      { key: 'label', type: 'text' },
-      { key: 'placeholder', type: 'text' },
-      { key: 'error', type: 'text' },
-    ],
-  },
-  {
-    id: 'checkbox',
-    name: 'Checkbox',
-    component: Checkbox,
-    defaults: { label: 'Remember me', checked: true },
-    controls: [
-      { key: 'label', type: 'text' },
-      { key: 'supportingText', type: 'text' },
-      { key: 'checked', type: 'checkbox' },
-      { key: 'disabled', type: 'checkbox' },
-    ],
-  },
-  {
-    id: 'badge',
-    name: 'Badge',
-    component: Badge,
-    defaults: { color: 'primary', children: 'New' },
-    controls: [
-      { key: 'color', type: 'select', options: ['gray', 'primary', 'error', 'success', 'warning'] },
-      { key: 'children', type: 'text', label: 'Text' },
-    ],
-  },
-  {
-    id: 'card',
-    name: 'Card',
-    component: Card,
-    defaults: { variant: 'basic', title: 'Project', subtitle: 'Updated today', children: 'Surface content' },
-    controls: [
-      { key: 'variant', type: 'select', options: ['basic', 'media', 'cta', 'media-cta'] },
-      { key: 'title', type: 'text' },
-      { key: 'subtitle', type: 'text' },
-      { key: 'children', type: 'text', label: 'Body' },
-      { key: 'image', type: 'text', label: 'Image URL' },
-      { key: 'cta', type: 'text', label: 'Button label' },
-    ],
-  },
-  {
-    id: 'toggle',
-    name: 'Toggle',
-    component: Toggle,
-    defaults: { label: 'Notifications', checked: true },
-    controls: [
-      { key: 'label', type: 'text' },
-      { key: 'supportingText', type: 'text' },
-      { key: 'checked', type: 'checkbox' },
-    ],
-  },
+  { id: 'button', name: 'Button', component: Button, defaults: { hierarchy: 'primary', size: 'md', children: 'Button CTA' }, controls: [
+    { key: 'hierarchy', type: 'select', options: ['primary', 'secondary-gray', 'secondary-color', 'tertiary-gray', 'link-color'] },
+    { key: 'size', type: 'select', options: ['sm', 'md', 'lg', 'xl'] },
+    { key: 'children', type: 'text', label: 'Label' },
+    { key: 'destructive', type: 'checkbox' },
+    { key: 'disabled', type: 'checkbox' },
+  ]},
+  { id: 'input', name: 'Input', component: Input, defaults: { size: 'md', label: 'Email', placeholder: 'you@example.com' }, controls: [
+    { key: 'size', type: 'select', options: ['sm', 'md', 'lg'] },
+    { key: 'label', type: 'text' },
+    { key: 'placeholder', type: 'text' },
+    { key: 'hint', type: 'text' },
+    { key: 'error', type: 'text' },
+    { key: 'disabled', type: 'checkbox' },
+  ]},
+  { id: 'textarea', name: 'Textarea', component: Textarea, defaults: { label: 'Description', placeholder: 'Tell us more' }, controls: [
+    { key: 'label', type: 'text' },
+    { key: 'placeholder', type: 'text' },
+    { key: 'hint', type: 'text' },
+    { key: 'error', type: 'text' },
+    { key: 'rows', type: 'number' },
+  ]},
+  { id: 'select', name: 'Select', component: Select, defaults: { label: 'Role', options: ['Designer', 'Engineer', 'PM'] }, controls: [
+    { key: 'label', type: 'text' },
+    { key: 'placeholder', type: 'text' },
+    { key: 'error', type: 'text' },
+  ]},
+  { id: 'checkbox', name: 'Checkbox', component: Checkbox, defaults: { label: 'Remember me', checked: true }, controls: [
+    { key: 'label', type: 'text' },
+    { key: 'supportingText', type: 'text' },
+    { key: 'checked', type: 'checkbox' },
+    { key: 'disabled', type: 'checkbox' },
+  ]},
+  { id: 'badge', name: 'Badge', component: Badge, defaults: { color: 'primary', children: 'New' }, controls: [
+    { key: 'color', type: 'select', options: ['gray', 'primary', 'error', 'success', 'warning'] },
+    { key: 'children', type: 'text', label: 'Text' },
+  ]},
+  { id: 'card', name: 'Card', component: Card, defaults: { variant: 'basic', title: 'Project', subtitle: 'Updated today', children: 'Surface content' }, controls: [
+    { key: 'variant', type: 'select', options: ['basic', 'media', 'cta', 'media-cta'] },
+    { key: 'title', type: 'text' },
+    { key: 'subtitle', type: 'text' },
+    { key: 'children', type: 'text', label: 'Body' },
+    { key: 'image', type: 'text', label: 'Image URL' },
+    { key: 'cta', type: 'text', label: 'Button label' },
+  ]},
+  { id: 'toggle', name: 'Toggle', component: Toggle, defaults: { label: 'Notifications', checked: true }, controls: [
+    { key: 'label', type: 'text' },
+    { key: 'supportingText', type: 'text' },
+    { key: 'checked', type: 'checkbox' },
+  ]},
 ];
 
 const PATTERNS = {
-  cover: {
-    name: 'Cover',
-    tokens: {
-      '--bg': '#0a0a12',
-      '--surface': '#161622',
-      '--border': 'rgba(255,255,255,0.12)',
-      '--text': '#f2f2f7',
-      '--muted': '#a1a1aa',
-      '--accent': '#a78bfa',
-      '--accent-glow': '0 0 24px rgba(167, 139, 250, 0.45)',
-      '--primary': '#a78bfa',
-      '--radius': '12px',
-    },
-  },
-  light: {
-    name: 'Light',
-    tokens: {
-      '--bg': '#fafafa',
-      '--surface': '#ffffff',
-      '--border': '#e5e5ea',
-      '--text': '#1d1d1f',
-      '--muted': '#6e6e73',
-      '--accent': '#7f56d9',
-      '--accent-glow': 'none',
-      '--primary': '#7f56d9',
-      '--radius': '8px',
-    },
-  },
-  govuk: {
-    name: 'GOV.UK',
-    tokens: {
-      '--bg': '#f3f2f1',
-      '--surface': '#ffffff',
-      '--border': '#b1b4b6',
-      '--text': '#0b0c0c',
-      '--muted': '#505a5f',
-      '--accent': '#1d70b8',
-      '--accent-glow': 'none',
-      '--primary': '#00703c',
-      '--radius': '0',
-    },
-  },
+  cover: { name: 'Cover', tokens: { '--bg': '#0a0a12', '--surface': '#161622', '--border': 'rgba(255,255,255,0.12)', '--text': '#f2f2f7', '--muted': '#a1a1aa', '--accent': '#a78bfa', '--accent-glow': '0 0 24px rgba(167,139,250,0.45)', '--primary': '#a78bfa', '--radius': '12px' } },
+  light: { name: 'Light', tokens: { '--bg': '#fafafa', '--surface': '#ffffff', '--border': '#e5e5ea', '--text': '#1d1d1f', '--muted': '#6e6e73', '--accent': '#7f56d9', '--accent-glow': 'none', '--primary': '#7f56d9', '--radius': '8px' } },
+  govuk: { name: 'GOV.UK', tokens: { '--bg': '#f3f2f1', '--surface': '#ffffff', '--border': '#b1b4b6', '--text': '#0b0c0c', '--muted': '#505a5f', '--accent': '#1d70b8', '--accent-glow': 'none', '--primary': '#00703c', '--radius': '0' } },
 };
 
 export default function Lookbook() {
@@ -163,8 +76,8 @@ export default function Lookbook() {
   const [newPatternName, setNewPatternName] = useState('');
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [inspectorOpen, setInspectorOpen] = useState(true);
-  const [codeOpen, setCodeOpen] = useState(true);
-  const [codeHeight, setCodeHeight] = useState(180);
+  const [codeHeight, setCodeHeight] = useState(160);
+  const dragRef = useRef(null);
 
   const comp = COMPONENTS.find((c) => c.id === activeId) ?? COMPONENTS[0];
   const Active = comp.component;
@@ -174,7 +87,7 @@ export default function Lookbook() {
   const code = useMemo(() => {
     const propStr = Object.entries(props)
       .filter(([, v]) => v !== undefined && v !== '' && v !== false)
-      .map(([k, v]) => (typeof v === 'string' ? `${k}="${v}"` : `${k}={${JSON.stringify(v)}}`))
+      .map(([k, v]) => typeof v === 'string' ? `${k}="${v}"` : `${k}={${JSON.stringify(v)}}`)
       .join(' ');
     return `<${comp.name} ${propStr} />`;
   }, [comp.name, props]);
@@ -184,20 +97,9 @@ export default function Lookbook() {
     setActiveId(id);
     setProps(c?.defaults ?? {});
   }
-
-  function updateProp(key, value) {
-    setProps((p) => ({ ...p, [key]: value }));
-  }
-
-  function reset() {
-    setProps(comp.defaults);
-    setCustomTokens({});
-  }
-
-  function updateToken(key, value) {
-    setCustomTokens((t) => ({ ...t, [key]: value }));
-  }
-
+  function updateProp(key, value) { setProps((p) => ({ ...p, [key]: value })); }
+  function reset() { setProps(comp.defaults); setCustomTokens({}); }
+  function updateToken(key, value) { setCustomTokens((t) => ({ ...t, [key]: value })); }
   function createPattern() {
     if (!newPatternName.trim()) return;
     const id = newPatternName.toLowerCase().replace(/\s+/g, '-');
@@ -206,12 +108,13 @@ export default function Lookbook() {
     setNewPatternName('');
   }
 
-  function onCodeDrag(e) {
+  function startDrag(e) {
+    e.preventDefault();
     const startY = e.clientY;
     const startH = codeHeight;
     function move(ev) {
       const delta = startY - ev.clientY;
-      setCodeHeight(Math.max(80, Math.min(420, startH + delta)));
+      setCodeHeight(Math.max(60, Math.min(480, startH + delta)));
     }
     function up() {
       window.removeEventListener('mousemove', move);
@@ -223,9 +126,8 @@ export default function Lookbook() {
 
   return (
     <div className="lb" data-pattern={patternId} style={tokens}>
-      {/* Left sidebar */}
+      {/* Sidebar */}
       <aside className={`lb__sidebar ${sidebarOpen ? '' : 'is-collapsed'}`}>
-        <button className="lb__collapse" onClick={() => setSidebarOpen(false)}>‹</button>
         <div className="lb__brand">
           <span className="lb__eyebrow">ELLIOT-RYLANDS</span>
           <h1 className="lb__title">Component Lab</h1>
@@ -233,33 +135,21 @@ export default function Lookbook() {
         <p className="lb__label">Components</p>
         <nav className="lb__nav">
           {COMPONENTS.map((c) => (
-            <button
-              key={c.id}
-              className={`lb__nav-item ${activeId === c.id ? 'is-active' : ''}`}
-              onClick={() => selectComponent(c.id)}
-            >
+            <button key={c.id} className={`lb__nav-item ${activeId === c.id ? 'is-active' : ''}`} onClick={() => selectComponent(c.id)}>
               {c.name}
             </button>
           ))}
         </nav>
-        <p className="lb__label" style={{ marginTop: 28 }}>Patterns</p>
+        <p className="lb__label" style={{ marginTop: 24 }}>Patterns</p>
         <div className="lb__patterns">
           {Object.entries(PATTERNS).map(([id, p]) => (
-            <button
-              key={id}
-              className={`lb__pattern ${patternId === id ? 'is-active' : ''}`}
-              onClick={() => { setPatternId(id); setCustomTokens({}); }}
-            >
+            <button key={id} className={`lb__pattern ${patternId === id ? 'is-active' : ''}`} onClick={() => { setPatternId(id); setCustomTokens({}); }}>
               {p.name}
             </button>
           ))}
         </div>
         <div className="lb__new-pattern">
-          <input
-            placeholder="New pattern"
-            value={newPatternName}
-            onChange={(e) => setNewPatternName(e.target.value)}
-          />
+          <input placeholder="New pattern" value={newPatternName} onChange={(e) => setNewPatternName(e.target.value)} />
           <button onClick={createPattern}>Create</button>
         </div>
       </aside>
@@ -267,36 +157,34 @@ export default function Lookbook() {
       {/* Center */}
       <div className="lb__center">
         <div className="lb__toolbar">
-          {!sidebarOpen && <button className="lb__collapse" onClick={() => setSidebarOpen(true)}>›</button>}
+          <button className="lb__toggle-panel" onClick={() => setSidebarOpen((o) => !o)} title="Toggle sidebar">
+            {sidebarOpen ? '‹' : '›'}
+          </button>
           <button className="lb__reset" onClick={reset}>Reset</button>
           <div style={{ flex: 1 }} />
-          {!inspectorOpen && <button className="lb__collapse" onClick={() => setInspectorOpen(true)}>‹</button>}
+          <button className="lb__toggle-panel" onClick={() => setInspectorOpen((o) => !o)} title="Toggle inspector">
+            {inspectorOpen ? '›' : '‹'}
+          </button>
         </div>
         <div className="lb__stage">
           <div className="lb__frame">
             <Active
               {...props}
-              onChange={
-                activeId === 'checkbox' || activeId === 'toggle'
-                  ? (e) => updateProp('checked', e.target.checked)
-                  : undefined
-              }
+              onChange={activeId === 'checkbox' || activeId === 'toggle' ? (e) => updateProp('checked', e.target.checked) : undefined}
             />
           </div>
         </div>
-        <div className={`lb__code-panel ${codeOpen ? '' : 'is-collapsed'}`} style={{ height: codeOpen ? codeHeight : 36 }}>
-          <div className="lb__code-handle" onMouseDown={onCodeDrag} />
+        <div className="lb__code-panel" style={{ height: codeHeight }}>
+          <div className="lb__code-handle" onMouseDown={startDrag} title="Drag to resize" />
           <div className="lb__code-header">
             <span>Code</span>
-            <button onClick={() => setCodeOpen((o) => !o)}>{codeOpen ? '▼' : '▲'}</button>
           </div>
-          {codeOpen && <pre className="lb__code">{code}</pre>}
+          <pre className="lb__code">{code}</pre>
         </div>
       </div>
 
-      {/* Right inspector */}
+      {/* Inspector */}
       <aside className={`lb__inspector ${inspectorOpen ? '' : 'is-collapsed'}`}>
-        <button className="lb__collapse" onClick={() => setInspectorOpen(false)}>›</button>
         <div className="lb__section">
           <p className="lb__label">Properties</p>
           <div className="lb__controls">
@@ -308,15 +196,9 @@ export default function Lookbook() {
                     {ctrl.options.map((o) => <option key={o} value={o}>{o}</option>)}
                   </select>
                 )}
-                {ctrl.type === 'text' && (
-                  <input type="text" value={props[ctrl.key] ?? ''} onChange={(e) => updateProp(ctrl.key, e.target.value)} />
-                )}
-                {ctrl.type === 'number' && (
-                  <input type="number" value={props[ctrl.key] ?? ''} onChange={(e) => updateProp(ctrl.key, Number(e.target.value))} />
-                )}
-                {ctrl.type === 'checkbox' && (
-                  <input type="checkbox" checked={!!props[ctrl.key]} onChange={(e) => updateProp(ctrl.key, e.target.checked)} />
-                )}
+                {ctrl.type === 'text' && <input type="text" value={props[ctrl.key] ?? ''} onChange={(e) => updateProp(ctrl.key, e.target.value)} />}
+                {ctrl.type === 'number' && <input type="number" value={props[ctrl.key] ?? ''} onChange={(e) => updateProp(ctrl.key, Number(e.target.value))} />}
+                {ctrl.type === 'checkbox' && <input type="checkbox" checked={!!props[ctrl.key]} onChange={(e) => updateProp(ctrl.key, e.target.checked)} />}
               </label>
             ))}
           </div>
