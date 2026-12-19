@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import Button from './components/Button';
 import Input from './components/Input';
 import Checkbox from './components/Checkbox';
@@ -10,119 +10,326 @@ import Toggle from './components/Toggle';
 import './Lookbook.css';
 
 const COMPONENTS = [
-  { id: 'button', name: 'Button', component: Button },
-  { id: 'input', name: 'Input', component: Input },
-  { id: 'textarea', name: 'Textarea', component: Textarea },
-  { id: 'select', name: 'Select', component: Select },
-  { id: 'checkbox', name: 'Checkbox', component: Checkbox },
-  { id: 'badge', name: 'Badge', component: Badge },
-  { id: 'card', name: 'Card', component: Card },
-  { id: 'toggle', name: 'Toggle', component: Toggle },
+  {
+    id: 'button',
+    name: 'Button',
+    component: Button,
+    defaults: { hierarchy: 'primary', size: 'md', children: 'Button CTA' },
+    controls: [
+      { key: 'hierarchy', type: 'select', options: ['primary', 'secondary-gray', 'secondary-color', 'tertiary-gray', 'link-color'] },
+      { key: 'size', type: 'select', options: ['sm', 'md', 'lg', 'xl'] },
+      { key: 'children', type: 'text', label: 'Label' },
+      { key: 'destructive', type: 'checkbox' },
+      { key: 'disabled', type: 'checkbox' },
+    ],
+  },
+  {
+    id: 'input',
+    name: 'Input',
+    component: Input,
+    defaults: { size: 'md', label: 'Email', placeholder: 'you@example.com' },
+    controls: [
+      { key: 'size', type: 'select', options: ['sm', 'md', 'lg'] },
+      { key: 'label', type: 'text' },
+      { key: 'placeholder', type: 'text' },
+      { key: 'hint', type: 'text' },
+      { key: 'error', type: 'text' },
+      { key: 'disabled', type: 'checkbox' },
+    ],
+  },
+  {
+    id: 'textarea',
+    name: 'Textarea',
+    component: Textarea,
+    defaults: { label: 'Description', placeholder: 'Tell us more' },
+    controls: [
+      { key: 'label', type: 'text' },
+      { key: 'placeholder', type: 'text' },
+      { key: 'hint', type: 'text' },
+      { key: 'error', type: 'text' },
+      { key: 'rows', type: 'number' },
+    ],
+  },
+  {
+    id: 'select',
+    name: 'Select',
+    component: Select,
+    defaults: { label: 'Role', options: ['Designer', 'Engineer', 'PM'] },
+    controls: [
+      { key: 'label', type: 'text' },
+      { key: 'placeholder', type: 'text' },
+      { key: 'error', type: 'text' },
+    ],
+  },
+  {
+    id: 'checkbox',
+    name: 'Checkbox',
+    component: Checkbox,
+    defaults: { label: 'Remember me', checked: true },
+    controls: [
+      { key: 'label', type: 'text' },
+      { key: 'supportingText', type: 'text' },
+      { key: 'checked', type: 'checkbox' },
+      { key: 'disabled', type: 'checkbox' },
+    ],
+  },
+  {
+    id: 'badge',
+    name: 'Badge',
+    component: Badge,
+    defaults: { color: 'primary', children: 'New' },
+    controls: [
+      { key: 'color', type: 'select', options: ['gray', 'primary', 'error', 'success', 'warning'] },
+      { key: 'children', type: 'text', label: 'Text' },
+    ],
+  },
+  {
+    id: 'card',
+    name: 'Card',
+    component: Card,
+    defaults: { title: 'Project', subtitle: 'Updated today', children: 'Surface content' },
+    controls: [
+      { key: 'title', type: 'text' },
+      { key: 'subtitle', type: 'text' },
+      { key: 'children', type: 'text', label: 'Body' },
+    ],
+  },
+  {
+    id: 'toggle',
+    name: 'Toggle',
+    component: Toggle,
+    defaults: { label: 'Notifications', checked: true },
+    controls: [
+      { key: 'label', type: 'text' },
+      { key: 'supportingText', type: 'text' },
+      { key: 'checked', type: 'checkbox' },
+    ],
+  },
 ];
 
-const PRESETS = {
+const PATTERNS = {
   cover: {
-    '--bg': '#0a0a12',
-    '--surface': '#161622',
-    '--border': 'rgba(255,255,255,0.08)',
-    '--text': '#f5f5f7',
-    '--muted': '#8e8e93',
-    '--accent': '#a78bfa',
-    '--glow': '0 0 24px rgba(167, 139, 250, 0.4)',
+    name: 'Cover',
+    tokens: {
+      '--bg': '#0a0a12',
+      '--surface': '#161622',
+      '--border': 'rgba(255,255,255,0.08)',
+      '--text': '#f5f5f7',
+      '--muted': '#8e8e93',
+      '--accent': '#a78bfa',
+      '--accent-glow': '0 0 24px rgba(167, 139, 250, 0.45)',
+      '--primary': '#a78bfa',
+      '--radius': '12px',
+    },
   },
   light: {
-    '--bg': '#fafafa',
-    '--surface': '#ffffff',
-    '--border': '#e5e5ea',
-    '--text': '#1d1d1f',
-    '--muted': '#6e6e73',
-    '--accent': '#7f56d9',
-    '--glow': 'none',
+    name: 'Light',
+    tokens: {
+      '--bg': '#fafafa',
+      '--surface': '#ffffff',
+      '--border': '#e5e5ea',
+      '--text': '#1d1d1f',
+      '--muted': '#6e6e73',
+      '--accent': '#7f56d9',
+      '--accent-glow': 'none',
+      '--primary': '#7f56d9',
+      '--radius': '8px',
+    },
+  },
+  govuk: {
+    name: 'GOV.UK',
+    tokens: {
+      '--bg': '#f3f2f1',
+      '--surface': '#ffffff',
+      '--border': '#b1b4b6',
+      '--text': '#0b0c0c',
+      '--muted': '#505a5f',
+      '--accent': '#1d70b8',
+      '--accent-glow': 'none',
+      '--primary': '#00703c',
+      '--radius': '0',
+    },
   },
 };
 
 export default function Lookbook() {
   const [activeId, setActiveId] = useState('button');
-  const [preset, setPreset] = useState('cover');
-  const [customCss, setCustomCss] = useState('');
-  const [propsText, setPropsText] = useState('{}');
+  const [patternId, setPatternId] = useState('cover');
+  const [props, setProps] = useState(COMPONENTS[0].defaults);
+  const [customTokens, setCustomTokens] = useState({});
+  const [showCode, setShowCode] = useState(true);
+  const [newPatternName, setNewPatternName] = useState('');
 
-  const Active = COMPONENTS.find((c) => c.id === activeId)?.component ?? Button;
+  const comp = COMPONENTS.find((c) => c.id === activeId) ?? COMPONENTS[0];
+  const Active = comp.component;
 
-  let parsedProps = {};
-  try {
-    parsedProps = JSON.parse(propsText || '{}');
-  } catch {
-    /* ignore */
+  const pattern = PATTERNS[patternId] || PATTERNS.cover;
+  const tokens = { ...pattern.tokens, ...customTokens };
+
+  const code = useMemo(() => {
+    const propStr = Object.entries(props)
+      .filter(([, v]) => v !== undefined && v !== '' && v !== false)
+      .map(([k, v]) => (typeof v === 'string' ? `${k}="${v}"` : `${k}={${JSON.stringify(v)}}`))
+      .join(' ');
+    return `<${comp.name} ${propStr} />`;
+  }, [comp.name, props]);
+
+  function selectComponent(id) {
+    const c = COMPONENTS.find((x) => x.id === id);
+    setActiveId(id);
+    setProps(c?.defaults ?? {});
   }
 
-  const styleVars = PRESETS[preset];
+  function updateProp(key, value) {
+    setProps((p) => ({ ...p, [key]: value }));
+  }
+
+  function reset() {
+    setProps(comp.defaults);
+    setCustomTokens({});
+  }
+
+  function updateToken(key, value) {
+    setCustomTokens((t) => ({ ...t, [key]: value }));
+  }
+
+  function createPattern() {
+    if (!newPatternName.trim()) return;
+    const id = newPatternName.toLowerCase().replace(/\s+/g, '-');
+    PATTERNS[id] = { name: newPatternName, tokens: { ...tokens } };
+    setPatternId(id);
+    setNewPatternName('');
+  }
 
   return (
-    <div className="lb" style={styleVars}>
+    <div className="lb" style={tokens}>
       <aside className="lb__sidebar">
         <div className="lb__brand">
           <span className="lb__eyebrow">ELLIOT-RYLANDS</span>
           <h1 className="lb__title">Component Lab</h1>
         </div>
+
+        <p className="lb__label">Components</p>
         <nav className="lb__nav">
           {COMPONENTS.map((c) => (
             <button
               key={c.id}
               className={`lb__nav-item ${activeId === c.id ? 'is-active' : ''}`}
-              onClick={() => setActiveId(c.id)}
+              onClick={() => selectComponent(c.id)}
             >
               {c.name}
             </button>
           ))}
         </nav>
-        <div className="lb__presets">
-          <p className="lb__label">Preset</p>
-          {Object.keys(PRESETS).map((p) => (
+
+        <p className="lb__label" style={{ marginTop: 28 }}>Patterns</p>
+        <div className="lb__patterns">
+          {Object.entries(PATTERNS).map(([id, p]) => (
             <button
-              key={p}
-              className={`lb__preset ${preset === p ? 'is-active' : ''}`}
-              onClick={() => setPreset(p)}
+              key={id}
+              className={`lb__pattern ${patternId === id ? 'is-active' : ''}`}
+              onClick={() => { setPatternId(id); setCustomTokens({}); }}
             >
-              {p}
+              {p.name}
             </button>
           ))}
+        </div>
+
+        <div className="lb__new-pattern">
+          <input
+            placeholder="New pattern name"
+            value={newPatternName}
+            onChange={(e) => setNewPatternName(e.target.value)}
+          />
+          <button onClick={createPattern}>Create</button>
         </div>
       </aside>
 
       <main className="lb__canvas">
+        <div className="lb__toolbar">
+          <button className="lb__reset" onClick={reset}>Reset</button>
+          <button className="lb__toggle-code" onClick={() => setShowCode((s) => !s)}>
+            {showCode ? 'Hide code' : 'Show code'}
+          </button>
+        </div>
         <div className="lb__stage">
           <div className="lb__frame">
-            <Active {...parsedProps} />
+            <Active {...props} />
           </div>
         </div>
+        {showCode && (
+          <pre className="lb__code">{code}</pre>
+        )}
       </main>
 
       <aside className="lb__inspector">
-        <div className="lb__inspector-section">
-          <p className="lb__label">Props (JSON)</p>
-          <textarea
-            className="lb__editor"
-            value={propsText}
-            onChange={(e) => setPropsText(e.target.value)}
-            rows={8}
-            spellCheck={false}
-          />
+        <div className="lb__section">
+          <p className="lb__label">Properties</p>
+          <div className="lb__controls">
+            {comp.controls.map((ctrl) => (
+              <label key={ctrl.key} className="lb__control">
+                <span>{ctrl.label || ctrl.key}</span>
+                {ctrl.type === 'select' && (
+                  <select
+                    value={props[ctrl.key] ?? ''}
+                    onChange={(e) => updateProp(ctrl.key, e.target.value)}
+                  >
+                    {ctrl.options.map((o) => (
+                      <option key={o} value={o}>{o}</option>
+                    ))}
+                  </select>
+                )}
+                {ctrl.type === 'text' && (
+                  <input
+                    type="text"
+                    value={props[ctrl.key] ?? ''}
+                    onChange={(e) => updateProp(ctrl.key, e.target.value)}
+                  />
+                )}
+                {ctrl.type === 'number' && (
+                  <input
+                    type="number"
+                    value={props[ctrl.key] ?? ''}
+                    onChange={(e) => updateProp(ctrl.key, Number(e.target.value))}
+                  />
+                )}
+                {ctrl.type === 'checkbox' && (
+                  <input
+                    type="checkbox"
+                    checked={!!props[ctrl.key]}
+                    onChange={(e) => updateProp(ctrl.key, e.target.checked)}
+                  />
+                )}
+              </label>
+            ))}
+          </div>
         </div>
-        <div className="lb__inspector-section">
-          <p className="lb__label">Custom CSS</p>
-          <textarea
-            className="lb__editor"
-            value={customCss}
-            onChange={(e) => setCustomCss(e.target.value)}
-            placeholder=".lb__frame button { box-shadow: var(--glow); }"
-            rows={8}
-            spellCheck={false}
-          />
+
+        <div className="lb__section">
+          <p className="lb__label">Tokens</p>
+          <div className="lb__tokens">
+            {Object.entries(tokens).map(([key, value]) => (
+              <div key={key} className="lb__polaroid">
+                <div
+                  className="lb__swatch"
+                  style={{
+                    background: String(value).startsWith('#') || String(value).includes('rgb') ? value : 'transparent',
+                    border: String(value).startsWith('#') ? 'none' : '1px dashed var(--border)',
+                  }}
+                />
+                <div className="lb__polaroid-body">
+                  <span className="lb__token-name">{key.replace('--', '')}</span>
+                  <input
+                    className="lb__token-input"
+                    value={value}
+                    onChange={(e) => updateToken(key, e.target.value)}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </aside>
-
-      {customCss ? <style>{customCss}</style> : null}
     </div>
   );
 }
