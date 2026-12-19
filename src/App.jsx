@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import Button, { HIERARCHIES } from './components/Button';
 import Toggle from './components/Toggle';
+import Input from './components/Input';
+import Checkbox from './components/Checkbox';
+import Badge, { COLORS as BADGE_COLORS } from './components/Badge';
 import './App.css';
 
 const SIZES = ['sm', 'md', 'lg', 'xl', '2xl'];
@@ -217,6 +220,49 @@ export default function App() {
               );
             }}
           />
+        </div>
+      </section>
+
+      <section className="lab__section">
+        <h2 className="lab__section-title">Inputs</h2>
+        <p className="lab__section-note">Sizes, labels, hints and error states. Click to copy JSX.</p>
+        <div className="lab__grid">
+          {['sm', 'md', 'lg'].map((size) => (
+            <button key={size} type="button" className="lab__cell" onClick={() => void copy(`<Input size="${size}" label="Email" placeholder="you@example.com" />`)}>
+              <span className="lab__cell-label">size · {size}</span>
+              <Input size={size} label="Email" placeholder="you@example.com" />
+            </button>
+          ))}
+          <button type="button" className="lab__cell" onClick={() => void copy(`<Input label="Email" error="Invalid email" />`)}>
+            <span className="lab__cell-label">error</span>
+            <Input label="Email" error="Invalid email" />
+          </button>
+          <button type="button" className="lab__cell" onClick={() => void copy(`<Input label="Email" hint="We'll never share it." />`)}>
+            <span className="lab__cell-label">hint</span>
+            <Input label="Email" hint="We'll never share it." />
+          </button>
+        </div>
+      </section>
+
+      <section className="lab__section">
+        <h2 className="lab__section-title">Checkboxes</h2>
+        <p className="lab__section-note">Sizes and supporting text. Click to copy.</p>
+        <div className="lab__row">
+          <Checkbox label="Remember me" checked onChange={() => {}} />
+          <Checkbox label="Send updates" supportingText="Optional weekly digest" />
+          <Checkbox label="Disabled" disabled />
+        </div>
+      </section>
+
+      <section className="lab__section">
+        <h2 className="lab__section-title">Badges</h2>
+        <p className="lab__section-note">Color variants. Click to copy.</p>
+        <div className="lab__row">
+          {BADGE_COLORS.map((color) => (
+            <button key={color} type="button" className="lab__cell" onClick={() => void copy(`<Badge color="${color}">${color}</Badge>`)}>
+              <Badge color={color}>{color}</Badge>
+            </button>
+          ))}
         </div>
       </section>
 
