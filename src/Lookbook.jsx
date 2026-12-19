@@ -114,6 +114,12 @@ export default function Lookbook() {
     { id: 'lift', label: 'Lift' },
     { id: 'grow', label: 'Grow' },
     { id: 'glow', label: 'Glow' },
+    { id: 'radius', label: 'Soften corners' },
+    { id: 'shine', label: 'Shine' },
+    { id: 'sparkle', label: 'Sparkle' },
+    { id: 'holo', label: 'Holo' },
+    { id: 'confetti', label: 'Confetti' },
+    { id: 'shimmer', label: 'Shimmer' },
     { id: 'sink', label: 'Sink' },
     { id: 'rise', label: 'Rise in' },
   ];
