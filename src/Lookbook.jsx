@@ -116,9 +116,9 @@ const PATTERNS = {
     tokens: {
       '--bg': '#0a0a12',
       '--surface': '#161622',
-      '--border': 'rgba(255,255,255,0.08)',
-      '--text': '#f5f5f7',
-      '--muted': '#8e8e93',
+      '--border': 'rgba(255,255,255,0.12)',
+      '--text': '#f2f2f7',
+      '--muted': '#a1a1aa',
       '--accent': '#a78bfa',
       '--accent-glow': '0 0 24px rgba(167, 139, 250, 0.45)',
       '--primary': '#a78bfa',
@@ -160,12 +160,13 @@ export default function Lookbook() {
   const [patternId, setPatternId] = useState('cover');
   const [props, setProps] = useState(COMPONENTS[0].defaults);
   const [customTokens, setCustomTokens] = useState({});
-  const [showCode, setShowCode] = useState(true);
   const [newPatternName, setNewPatternName] = useState('');
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [inspectorOpen, setInspectorOpen] = useState(true);
+  const [codeOpen, setCodeOpen] = useState(true);
 
   const comp = COMPONENTS.find((c) => c.id === activeId) ?? COMPONENTS[0];
   const Active = comp.component;
-
   const pattern = PATTERNS[patternId] || PATTERNS.cover;
   const tokens = { ...pattern.tokens, ...customTokens };
 
@@ -206,12 +207,13 @@ export default function Lookbook() {
 
   return (
     <div className="lb" data-pattern={patternId} style={tokens}>
-      <aside className="lb__sidebar">
+      {/* Left sidebar */}
+      <aside className={`lb__sidebar ${sidebarOpen ? '' : 'is-collapsed'}`}>
+        <button className="lb__collapse" onClick={() => setSidebarOpen(false)}>‹</button>
         <div className="lb__brand">
           <span className="lb__eyebrow">ELLIOT-RYLANDS</span>
           <h1 className="lb__title">Component Lab</h1>
         </div>
-
         <p className="lb__label">Components</p>
         <nav className="lb__nav">
           {COMPONENTS.map((c) => (
@@ -224,7 +226,6 @@ export default function Lookbook() {
             </button>
           ))}
         </nav>
-
         <p className="lb__label" style={{ marginTop: 28 }}>Patterns</p>
         <div className="lb__patterns">
           {Object.entries(PATTERNS).map(([id, p]) => (
@@ -237,10 +238,9 @@ export default function Lookbook() {
             </button>
           ))}
         </div>
-
         <div className="lb__new-pattern">
           <input
-            placeholder="New pattern name"
+            placeholder="New pattern"
             value={newPatternName}
             onChange={(e) => setNewPatternName(e.target.value)}
           />
@@ -248,24 +248,38 @@ export default function Lookbook() {
         </div>
       </aside>
 
-      <main className="lb__canvas">
+      {/* Center */}
+      <div className="lb__center">
         <div className="lb__toolbar">
+          {!sidebarOpen && <button className="lb__collapse" onClick={() => setSidebarOpen(true)}>›</button>}
           <button className="lb__reset" onClick={reset}>Reset</button>
-          <button className="lb__toggle-code" onClick={() => setShowCode((s) => !s)}>
-            {showCode ? 'Hide code' : 'Show code'}
-          </button>
+          <div style={{ flex: 1 }} />
+          {!inspectorOpen && <button className="lb__collapse" onClick={() => setInspectorOpen(true)}>‹</button>}
         </div>
         <div className="lb__stage">
           <div className="lb__frame">
-            <Active {...props} />
+            <Active
+              {...props}
+              onChange={
+                activeId === 'checkbox' || activeId === 'toggle'
+                  ? (e) => updateProp('checked', e.target.checked)
+                  : undefined
+              }
+            />
           </div>
         </div>
-        {showCode && (
-          <pre className="lb__code">{code}</pre>
-        )}
-      </main>
+        <div className={`lb__code-panel ${codeOpen ? '' : 'is-collapsed'}`}>
+          <div className="lb__code-header">
+            <span>Code</span>
+            <button onClick={() => setCodeOpen((o) => !o)}>{codeOpen ? '▼' : '▲'}</button>
+          </div>
+          {codeOpen && <pre className="lb__code">{code}</pre>}
+        </div>
+      </div>
 
-      <aside className="lb__inspector">
+      {/* Right inspector */}
+      <aside className={`lb__inspector ${inspectorOpen ? '' : 'is-collapsed'}`}>
+        <button className="lb__collapse" onClick={() => setInspectorOpen(false)}>›</button>
         <div className="lb__section">
           <p className="lb__label">Properties</p>
           <div className="lb__controls">
@@ -273,60 +287,32 @@ export default function Lookbook() {
               <label key={ctrl.key} className="lb__control">
                 <span>{ctrl.label || ctrl.key}</span>
                 {ctrl.type === 'select' && (
-                  <select
-                    value={props[ctrl.key] ?? ''}
-                    onChange={(e) => updateProp(ctrl.key, e.target.value)}
-                  >
-                    {ctrl.options.map((o) => (
-                      <option key={o} value={o}>{o}</option>
-                    ))}
+                  <select value={props[ctrl.key] ?? ''} onChange={(e) => updateProp(ctrl.key, e.target.value)}>
+                    {ctrl.options.map((o) => <option key={o} value={o}>{o}</option>)}
                   </select>
                 )}
                 {ctrl.type === 'text' && (
-                  <input
-                    type="text"
-                    value={props[ctrl.key] ?? ''}
-                    onChange={(e) => updateProp(ctrl.key, e.target.value)}
-                  />
+                  <input type="text" value={props[ctrl.key] ?? ''} onChange={(e) => updateProp(ctrl.key, e.target.value)} />
                 )}
                 {ctrl.type === 'number' && (
-                  <input
-                    type="number"
-                    value={props[ctrl.key] ?? ''}
-                    onChange={(e) => updateProp(ctrl.key, Number(e.target.value))}
-                  />
+                  <input type="number" value={props[ctrl.key] ?? ''} onChange={(e) => updateProp(ctrl.key, Number(e.target.value))} />
                 )}
                 {ctrl.type === 'checkbox' && (
-                  <input
-                    type="checkbox"
-                    checked={!!props[ctrl.key]}
-                    onChange={(e) => updateProp(ctrl.key, e.target.checked)}
-                  />
+                  <input type="checkbox" checked={!!props[ctrl.key]} onChange={(e) => updateProp(ctrl.key, e.target.checked)} />
                 )}
               </label>
             ))}
           </div>
         </div>
-
         <div className="lb__section">
           <p className="lb__label">Tokens</p>
           <div className="lb__tokens">
             {Object.entries(tokens).map(([key, value]) => (
               <div key={key} className="lb__polaroid">
-                <div
-                  className="lb__swatch"
-                  style={{
-                    background: String(value).startsWith('#') || String(value).includes('rgb') ? value : 'transparent',
-                    border: String(value).startsWith('#') ? 'none' : '1px dashed var(--border)',
-                  }}
-                />
+                <div className="lb__swatch" style={{ background: String(value).startsWith('#') || String(value).includes('rgb') ? value : 'transparent' }} />
                 <div className="lb__polaroid-body">
                   <span className="lb__token-name">{key.replace('--', '')}</span>
-                  <input
-                    className="lb__token-input"
-                    value={value}
-                    onChange={(e) => updateToken(key, e.target.value)}
-                  />
+                  <input className="lb__token-input" value={value} onChange={(e) => updateToken(key, e.target.value)} />
                 </div>
               </div>
             ))}
