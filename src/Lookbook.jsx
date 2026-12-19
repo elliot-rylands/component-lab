@@ -109,13 +109,15 @@ export default function Lookbook() {
   const [codeHeight, setCodeHeight] = useState(160);
 
   const [appliedBehaviors, setAppliedBehaviors] = useState([]);
+  const [pendingTrigger, setPendingTrigger] = useState('hover');
   const JUICE = [
-    { id: 'hover:lift', label: 'Lift', css: '.lb__frame > * { transition: transform 0.2s; } .lb__frame > *:hover { transform: translateY(-4px); }' },
-    { id: 'hover:grow', label: 'Grow', css: '.lb__frame > * { transition: transform 0.2s; } .lb__frame > *:hover { transform: scale(1.05); }' },
-    { id: 'hover:glow', label: 'Glow', css: '.lb__frame > * { transition: filter 0.2s; } .lb__frame > *:hover { filter: drop-shadow(0 0 12px var(--accent)); }' },
-    { id: 'press:sink', label: 'Sink', css: '.lb__frame > *:active { transform: translateY(1px) scale(0.98); }' },
-    { id: 'enter:rise', label: 'Rise in', css: '.lb__frame > * { animation: rise 0.4s ease; } @keyframes rise { from { opacity: 0; transform: translateY(8px); } }' },
+    { id: 'lift', label: 'Lift' },
+    { id: 'grow', label: 'Grow' },
+    { id: 'glow', label: 'Glow' },
+    { id: 'sink', label: 'Sink' },
+    { id: 'rise', label: 'Rise in' },
   ];
+  const TRIGGERS = ['hover', 'click', 'focus', 'enter'];
 
   const dragRef = useRef(null);
 
@@ -155,8 +157,10 @@ export default function Lookbook() {
   function onDrop(e) {
     e.preventDefault();
     const id = e.dataTransfer.getData('juice');
-    if (id && !appliedBehaviors.includes(id)) {
-      setAppliedBehaviors((b) => [...b, id]);
+    if (!id) return;
+    const key = pendingTrigger + ':' + id;
+    if (!appliedBehaviors.includes(key)) {
+      setAppliedBehaviors((b) => [...b, key]);
     }
   }
 
@@ -202,6 +206,13 @@ export default function Lookbook() {
         </div>
         
         <p className="lb__label" style={{ marginTop: 24 }}>Juice</p>
+        <div className="lb__triggers">
+          {TRIGGERS.map((t) => (
+            <button key={t} className={`lb__trigger ${pendingTrigger === t ? 'is-active' : ''}`} onClick={() => setPendingTrigger(t)}>
+              {t}
+            </button>
+          ))}
+        </div>
         <div className="lb__juice">
           {JUICE.map((b) => (
             <div
@@ -209,7 +220,7 @@ export default function Lookbook() {
               className="lb__juice-item"
               draggable
               onDragStart={(e) => onDragStart(e, b)}
-              title="Drag onto the component"
+              title={`Drag to apply on ${pendingTrigger}`}
             >
               {b.label}
             </div>
@@ -217,9 +228,9 @@ export default function Lookbook() {
         </div>
         {appliedBehaviors.length > 0 && (
           <div className="lb__applied">
-            {appliedBehaviors.map((id) => (
-              <span key={id} className="lb__applied-chip" onClick={() => setAppliedBehaviors((b) => b.filter((x) => x !== id))}>
-                {JUICE.find((j) => j.id === id)?.label} ×
+            {appliedBehaviors.map((key) => (
+              <span key={key} className="lb__applied-chip" onClick={() => setAppliedBehaviors((b) => b.filter((x) => x !== key))}>
+                {key} ×
               </span>
             ))}
           </div>
