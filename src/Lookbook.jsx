@@ -109,65 +109,66 @@ export default function Lookbook() {
   const [codeHeight, setCodeHeight] = useState(160);
 
   const [appliedBehaviors, setAppliedBehaviors] = useState([]);
+  const [dragOver, setDragOver] = useState(false);
   const [pendingTrigger, setPendingTrigger] = useState('hover');
   const JUICE = [
-    { id: 'lift', label: 'Lift', category: 'hover' },
-    { id: 'grow', label: 'Grow', category: 'hover' },
-    { id: 'shadow', label: 'Shadow', category: 'hover' },
-    { id: 'glow', label: 'Glow', category: 'hover' },
-    { id: 'radius', label: 'Radius', category: 'hover' },
-    { id: 'pill', label: 'Pill', category: 'hover' },
-    { id: 'nudge', label: 'Nudge', category: 'hover' },
-    { id: 'underline', label: 'Underline', category: 'hover' },
-    { id: 'spin', label: 'Spin', category: 'hover' },
-    { id: 'tilt', label: 'Tilt', category: 'hover' },
-    { id: 'magnetic', label: 'Magnetic', category: 'hover' },
-    { id: 'shine', label: 'Shine', category: 'hover' },
-    { id: 'spotlight', label: 'Spotlight', category: 'hover' },
-    { id: 'beam', label: 'Beam', category: 'hover' },
-    { id: 'holo', label: 'Holo', category: 'hover' },
-    { id: 'sparkle', label: 'Sparkle', category: 'hover' },
-    { id: 'sink', label: 'Sink', category: 'press' },
-    { id: 'pop', label: 'Pop', category: 'press' },
-    { id: 'squish', label: 'Squish', category: 'press' },
-    { id: 'ripple', label: 'Ripple', category: 'press' },
-    { id: 'ring', label: 'Ring', category: 'press' },
-    { id: 'shake', label: 'Shake', category: 'press' },
-    { id: 'confetti', label: 'Confetti', category: 'press' },
-    { id: 'fade', label: 'Fade', category: 'enter' },
-    { id: 'rise', label: 'Rise', category: 'enter' },
-    { id: 'slide', label: 'Slide', category: 'enter' },
-    { id: 'zoom', label: 'Zoom', category: 'enter' },
-    { id: 'blur', label: 'Blur', category: 'enter' },
-    { id: 'drop', label: 'Drop', category: 'enter' },
-    { id: 'flip', label: 'Flip', category: 'enter' },
-    { id: 'wipe', label: 'Wipe', category: 'enter' },
-    { id: 'stagger', label: 'Stagger', category: 'enter' },
-    { id: 'reveal', label: 'Reveal', category: 'scroll' },
-    { id: 'stagger', label: 'Stagger', category: 'scroll' },
-    { id: 'parallax', label: 'Parallax', category: 'scroll' },
-    { id: 'scale', label: 'Scale', category: 'scroll' },
-    { id: 'fade', label: 'Fade', category: 'scroll' },
-    { id: 'rotate', label: 'Rotate', category: 'scroll' },
-    { id: 'drift', label: 'Drift', category: 'scroll' },
-    { id: 'focus', label: 'Focus', category: 'scroll' },
-    { id: 'free', label: 'Free', category: 'drag' },
-    { id: 'snap', label: 'Snap', category: 'drag' },
-    { id: 'x', label: 'X', category: 'drag' },
-    { id: 'dismiss', label: 'Dismiss', category: 'swipe' },
-    { id: 'up', label: 'Up', category: 'swipe' },
-    { id: 'float', label: 'Float', category: 'loop' },
-    { id: 'pulse', label: 'Pulse', category: 'loop' },
-    { id: 'wiggle', label: 'Wiggle', category: 'loop' },
-    { id: 'spin', label: 'Spin', category: 'loop' },
-    { id: 'shimmer', label: 'Shimmer', category: 'loop' },
-    { id: 'breathe', label: 'Breathe', category: 'loop' },
-    { id: 'ring', label: 'Ring', category: 'focus' },
-    { id: 'lift', label: 'Lift', category: 'focus' },
-    { id: 'wave', label: 'Wave', category: 'text' },
-    { id: 'type', label: 'Type', category: 'text' },
-    { id: 'scramble', label: 'Scramble', category: 'text' },
-    { id: 'count', label: 'Count', category: 'text' }
+    { id: 'lift', label: 'Lift', category: 'hover' , target: 'transform' },
+    { id: 'grow', label: 'Grow', category: 'hover' , target: 'scale' },
+    { id: 'shadow', label: 'Shadow', category: 'hover' , target: 'shadow' },
+    { id: 'glow', label: 'Glow', category: 'hover' , target: 'glow' },
+    { id: 'radius', label: 'Radius', category: 'hover' , target: 'border-radius' },
+    { id: 'pill', label: 'Pill', category: 'hover' , target: 'border-radius' },
+    { id: 'nudge', label: 'Nudge', category: 'hover' , target: 'transform' },
+    { id: 'underline', label: 'Underline', category: 'hover' , target: 'text' },
+    { id: 'spin', label: 'Spin', category: 'hover' , target: 'transform' },
+    { id: 'tilt', label: 'Tilt', category: 'hover' , target: '3D' },
+    { id: 'magnetic', label: 'Magnetic', category: 'hover' , target: 'scale' },
+    { id: 'shine', label: 'Shine', category: 'hover' , target: 'overlay' },
+    { id: 'spotlight', label: 'Spotlight', category: 'hover' , target: 'overlay' },
+    { id: 'beam', label: 'Beam', category: 'hover' , target: 'border' },
+    { id: 'holo', label: 'Holo', category: 'hover' , target: 'background' },
+    { id: 'sparkle', label: 'Sparkle', category: 'hover' , target: 'glow' },
+    { id: 'sink', label: 'Sink', category: 'press' , target: 'transform' },
+    { id: 'pop', label: 'Pop', category: 'press' , target: 'scale' },
+    { id: 'squish', label: 'Squish', category: 'press' , target: 'transform' },
+    { id: 'ripple', label: 'Ripple', category: 'press' , target: 'shadow' },
+    { id: 'ring', label: 'Ring', category: 'press' , target: 'border' },
+    { id: 'shake', label: 'Shake', category: 'press' , target: 'animation' },
+    { id: 'confetti', label: 'Confetti', category: 'press' , target: 'animation' },
+    { id: 'fade', label: 'Fade', category: 'enter' , target: 'opacity' },
+    { id: 'rise', label: 'Rise', category: 'enter' , target: 'transform' },
+    { id: 'slide', label: 'Slide', category: 'enter' , target: 'transform' },
+    { id: 'zoom', label: 'Zoom', category: 'enter' , target: 'scale' },
+    { id: 'blur', label: 'Blur', category: 'enter' , target: 'filter' },
+    { id: 'drop', label: 'Drop', category: 'enter' , target: 'transform' },
+    { id: 'flip', label: 'Flip', category: 'enter' , target: '3D' },
+    { id: 'wipe', label: 'Wipe', category: 'enter' , target: 'clip' },
+    { id: 'stagger', label: 'Stagger', category: 'enter' , target: 'timing' },
+    { id: 'reveal', label: 'Reveal', category: 'scroll' , target: 'opacity' },
+    { id: 'stagger', label: 'Stagger', category: 'scroll' , target: 'timing' },
+    { id: 'parallax', label: 'Parallax', category: 'scroll' , target: 'transform' },
+    { id: 'scale', label: 'Scale', category: 'scroll' , target: 'scale' },
+    { id: 'fade', label: 'Fade', category: 'scroll' , target: 'opacity' },
+    { id: 'rotate', label: 'Rotate', category: 'scroll' , target: 'transform' },
+    { id: 'drift', label: 'Drift', category: 'scroll' , target: 'transform' },
+    { id: 'focus', label: 'Focus', category: 'scroll' , target: 'outline' },
+    { id: 'free', label: 'Free', category: 'drag' , target: 'cursor' },
+    { id: 'snap', label: 'Snap', category: 'drag' , target: 'transform' },
+    { id: 'x', label: 'X', category: 'drag' , target: 'transform' },
+    { id: 'dismiss', label: 'Dismiss', category: 'swipe' , target: 'transform' },
+    { id: 'up', label: 'Up', category: 'swipe' , target: 'transform' },
+    { id: 'float', label: 'Float', category: 'loop' , target: 'animation' },
+    { id: 'pulse', label: 'Pulse', category: 'loop' , target: 'animation' },
+    { id: 'wiggle', label: 'Wiggle', category: 'loop' , target: 'animation' },
+    { id: 'spin', label: 'Spin', category: 'loop' , target: 'transform' },
+    { id: 'shimmer', label: 'Shimmer', category: 'loop' , target: 'overlay' },
+    { id: 'breathe', label: 'Breathe', category: 'loop' , target: 'opacity' },
+    { id: 'ring', label: 'Ring', category: 'focus' , target: 'border' },
+    { id: 'lift', label: 'Lift', category: 'focus' , target: 'transform' },
+    { id: 'wave', label: 'Wave', category: 'text' , target: 'animation' },
+    { id: 'type', label: 'Type', category: 'text' , target: 'border' },
+    { id: 'scramble', label: 'Scramble', category: 'text' , target: 'filter' },
+    { id: 'count', label: 'Count', category: 'text' , target: 'text' }
   ];
   const TRIGGERS = ['hover', 'click', 'focus', 'enter'];
 
@@ -274,7 +275,8 @@ export default function Lookbook() {
               onDragStart={(e) => onDragStart(e, b)}
               title={`Drag to apply on ${pendingTrigger}`}
             >
-              {b.label}
+              <span>{b.label}</span>
+              <span className="lb__juice-target">{b.target}</span>
             </div>
           ))}
         </div>
@@ -307,7 +309,12 @@ export default function Lookbook() {
           </button>
         </div>
         <div className="lb__stage">
-          <div className="lb__frame" onDragOver={(e) => e.preventDefault()} onDrop={onDrop}>
+          <div
+            className={`lb__frame ${dragOver ? 'is-drag-over' : ''}`}
+            onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+            onDragLeave={() => setDragOver(false)}
+            onDrop={(e) => { setDragOver(false); onDrop(e); }}
+          >
             <Active
               {...props}
               onChange={['checkbox','toggle','slider','radio'].includes(activeId) ? (e) => updateProp(activeId === 'slider' ? 'value' : 'checked', activeId === 'slider' ? Number(e.target.value) : e.target.checked) : undefined}

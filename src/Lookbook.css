@@ -240,3 +240,25 @@
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
+
+.lb__juice-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.lb__juice-target {
+  font-size: 10px;
+  color: var(--muted);
+  opacity: 0.7;
+}
+.lb__frame.is-drag-over {
+  outline: 2px dashed var(--accent);
+  outline-offset: 8px;
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+.lb__frame.is-drag-over::after {
+  content: 'Drop to apply';
+  opacity: 1;
+  color: var(--accent);
+  font-weight: 500;
+}
