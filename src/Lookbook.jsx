@@ -107,6 +107,16 @@ export default function Lookbook() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [inspectorOpen, setInspectorOpen] = useState(true);
   const [codeHeight, setCodeHeight] = useState(160);
+
+  const [appliedBehaviors, setAppliedBehaviors] = useState([]);
+  const JUICE = [
+    { id: 'hover:lift', label: 'Lift', css: '.lb__frame > * { transition: transform 0.2s; } .lb__frame > *:hover { transform: translateY(-4px); }' },
+    { id: 'hover:grow', label: 'Grow', css: '.lb__frame > * { transition: transform 0.2s; } .lb__frame > *:hover { transform: scale(1.05); }' },
+    { id: 'hover:glow', label: 'Glow', css: '.lb__frame > * { transition: filter 0.2s; } .lb__frame > *:hover { filter: drop-shadow(0 0 12px var(--accent)); }' },
+    { id: 'press:sink', label: 'Sink', css: '.lb__frame > *:active { transform: translateY(1px) scale(0.98); }' },
+    { id: 'enter:rise', label: 'Rise in', css: '.lb__frame > * { animation: rise 0.4s ease; } @keyframes rise { from { opacity: 0; transform: translateY(8px); } }' },
+  ];
+
   const dragRef = useRef(null);
 
   const comp = COMPONENTS.find((c) => c.id === activeId) ?? COMPONENTS[0];
@@ -136,6 +146,18 @@ export default function Lookbook() {
     PATTERNS[id] = { name: newPatternName, tokens: { ...tokens } };
     setPatternId(id);
     setNewPatternName('');
+  }
+
+  
+  function onDragStart(e, behavior) {
+    e.dataTransfer.setData('juice', behavior.id);
+  }
+  function onDrop(e) {
+    e.preventDefault();
+    const id = e.dataTransfer.getData('juice');
+    if (id && !appliedBehaviors.includes(id)) {
+      setAppliedBehaviors((b) => [...b, id]);
+    }
   }
 
   function startDrag(e) {
@@ -178,6 +200,31 @@ export default function Lookbook() {
             </button>
           ))}
         </div>
+        
+        <p className="lb__label" style={{ marginTop: 24 }}>Juice</p>
+        <div className="lb__juice">
+          {JUICE.map((b) => (
+            <div
+              key={b.id}
+              className="lb__juice-item"
+              draggable
+              onDragStart={(e) => onDragStart(e, b)}
+              title="Drag onto the component"
+            >
+              {b.label}
+            </div>
+          ))}
+        </div>
+        {appliedBehaviors.length > 0 && (
+          <div className="lb__applied">
+            {appliedBehaviors.map((id) => (
+              <span key={id} className="lb__applied-chip" onClick={() => setAppliedBehaviors((b) => b.filter((x) => x !== id))}>
+                {JUICE.find((j) => j.id === id)?.label} ×
+              </span>
+            ))}
+          </div>
+        )}
+
         <div className="lb__new-pattern">
           <input placeholder="New pattern" value={newPatternName} onChange={(e) => setNewPatternName(e.target.value)} />
           <button onClick={createPattern}>Create</button>
@@ -197,7 +244,7 @@ export default function Lookbook() {
           </button>
         </div>
         <div className="lb__stage">
-          <div className="lb__frame">
+          <div className="lb__frame" onDragOver={(e) => e.preventDefault()} onDrop={onDrop}>
             <Active
               {...props}
               onChange={['checkbox','toggle','slider','radio'].includes(activeId) ? (e) => updateProp(activeId === 'slider' ? 'value' : 'checked', activeId === 'slider' ? Number(e.target.value) : e.target.checked) : undefined}

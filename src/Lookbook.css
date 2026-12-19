@@ -184,3 +184,38 @@
 .lb__polaroid-body { padding: 8px; display: flex; flex-direction: column; gap: 4px; }
 .lb__token-name { font-size: 9px; text-transform: uppercase; color: var(--muted); }
 .lb__token-input { background: transparent; border: 0; color: var(--text); font-size: 11px; font-family: ui-monospace, monospace; width: 100%; }
+
+.lb__juice { display: flex; flex-direction: column; gap: 4px; }
+.lb__juice-item {
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  font-size: 12px;
+  cursor: grab;
+  user-select: none;
+}
+.lb__juice-item:active { cursor: grabbing; }
+.lb__applied { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.lb__applied-chip {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #000;
+  cursor: pointer;
+}
+.lb__frame { position: relative; }
+.lb__frame::after {
+  content: 'Drop Juice here';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: var(--muted);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.lb__frame:hover::after { opacity: 0.4; }
