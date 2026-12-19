@@ -13,11 +13,12 @@ export default function Card({
   className = '',
   ...rest
 }) {
+  const showImage = image && (variant === 'media' || variant === 'media-cta' || variant === 'image');
   return (
     <div className={`card card--${variant} ${className}`} {...rest}>
-      {image && (
+      {showImage && (
         <div className="card__image">
-          <img src={image} alt={imageAlt} />
+          <img src={image} alt={imageAlt || title || ''} />
         </div>
       )}
       {(title || subtitle) && (
@@ -27,7 +28,7 @@ export default function Card({
         </div>
       )}
       {children && <div className="card__body">{children}</div>}
-      {(footer || variant === 'cta') && (
+      {(footer || variant === 'cta' || variant === 'media-cta') && (
         <div className="card__footer">
           {footer || <Button hierarchy="primary" size="sm">{cta}</Button>}
         </div>

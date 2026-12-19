@@ -52,7 +52,7 @@ const COMPONENTS = [
     { key: 'color', type: 'select', options: ['gray', 'primary', 'error', 'success', 'warning'] },
     { key: 'children', type: 'text', label: 'Text' },
   ]},
-  { id: 'card', name: 'Card', component: Card, defaults: { variant: 'basic', title: 'Project', subtitle: 'Updated today', children: 'Surface content' }, controls: [
+  { id: 'card', name: 'Card', component: Card, defaults: { variant: 'media', title: 'Component Lab', subtitle: 'Figma buttons that click', children: 'Live preview surface.', image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&q=80' }, controls: [
     { key: 'variant', type: 'select', options: ['basic', 'media', 'cta', 'media-cta'] },
     { key: 'title', type: 'text' },
     { key: 'subtitle', type: 'text' },
