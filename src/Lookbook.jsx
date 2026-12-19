@@ -157,12 +157,12 @@ export default function Lookbook() {
       {/* Center */}
       <div className="lb__center">
         <div className="lb__toolbar">
-          <button className="lb__toggle-panel" onClick={() => setSidebarOpen((o) => !o)} title="Toggle sidebar">
+          <button className="lb__toggle-panel" onClick={() => setSidebarOpen((o) => !o)} title="Toggle sidebar" style={{ background: sidebarOpen ? "transparent" : "var(--accent)", color: sidebarOpen ? "var(--text)" : "#000" }}>
             {sidebarOpen ? '‹' : '›'}
           </button>
           <button className="lb__reset" onClick={reset}>Reset</button>
           <div style={{ flex: 1 }} />
-          <button className="lb__toggle-panel" onClick={() => setInspectorOpen((o) => !o)} title="Toggle inspector">
+          <button className="lb__toggle-panel" onClick={() => setInspectorOpen((o) => !o)} title="Toggle inspector" style={{ background: inspectorOpen ? "transparent" : "var(--accent)", color: inspectorOpen ? "var(--text)" : "#000" }}>
             {inspectorOpen ? '›' : '‹'}
           </button>
         </div>

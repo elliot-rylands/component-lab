@@ -89,13 +89,14 @@
 
 .lb__code-handle {
   position: absolute;
-  top: -6px;
+  top: -8px;
   left: 0;
   right: 0;
-  height: 12px;
+  height: 16px;
   cursor: ns-resize;
-  z-index: 5;
-  background: transparent;
+  z-index: 10;
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+  border-radius: 4px 4px 0 0;
 }
 .lb__code-handle:hover,
 .lb__code-handle:active {
