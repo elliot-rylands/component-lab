@@ -1,3 +1,11 @@
+<img src=".github/preview.gif" width="100%" alt="Component Lab: Figma buttons that actually click">
+
+**Figma buttons that actually click.** I pulled a design system out of Figma over MCP and turned it into a small React library, set up so every pull request gets its own Vercel preview. Same components, two themes, one swapped token layer.
+
+[Live lab](https://component-lab-gamma.vercel.app) · [Write-up](https://elliotrylands.com/notes/figma-design-system-to-react-library-with-prs)
+
+---
+
 # Component Lab
 
 Interactive Tailwind components (Buttons + Toggles) pulled from Figma via MCP,
