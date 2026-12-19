@@ -1,6 +1,6 @@
 .lb {
   display: grid;
-  grid-template-columns: 220px 1fr 340px;
+  grid-template-columns: 240px 1fr 360px;
   min-height: 100vh;
   background: var(--bg);
   color: var(--text);
@@ -9,37 +9,40 @@
 
 .lb__sidebar {
   border-right: 1px solid var(--border);
-  padding: 20px 14px;
+  padding: 28px 20px;
   background: var(--surface);
   overflow-y: auto;
 }
 
 .lb__eyebrow {
-  font-size: 10px;
-  letter-spacing: 0.1em;
+  font-size: 11px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
+  opacity: 0.9;
 }
 
 .lb__title {
-  margin: 4px 0 20px;
-  font-size: 18px;
+  margin: 6px 0 28px;
+  font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.02em;
+  color: var(--text);
 }
 
 .lb__label {
-  font-size: 10px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
-  margin: 0 0 8px;
+  margin: 0 0 10px;
+  font-weight: 500;
 }
 
 .lb__nav, .lb__patterns {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 
 .lb__nav-item, .lb__pattern {
@@ -47,42 +50,44 @@
   background: transparent;
   border: 0;
   color: var(--text);
-  padding: 7px 10px;
-  border-radius: 6px;
-  font-size: 13px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 14px;
   cursor: pointer;
+  transition: background 0.15s;
 }
 
 .lb__nav-item:hover, .lb__pattern:hover {
-  background: rgba(255,255,255,0.05);
+  background: color-mix(in srgb, var(--text) 6%, transparent);
 }
 
 .lb__nav-item.is-active, .lb__pattern.is-active {
-  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
   color: var(--accent);
+  font-weight: 500;
 }
 
 .lb__new-pattern {
   display: flex;
-  gap: 6px;
-  margin-top: 10px;
+  gap: 8px;
+  margin-top: 12px;
 }
 .lb__new-pattern input {
   flex: 1;
-  background: transparent;
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   color: var(--text);
-  padding: 6px 8px;
-  font-size: 12px;
+  padding: 8px 10px;
+  font-size: 13px;
 }
 .lb__new-pattern button {
   background: var(--accent);
-  color: #000;
+  color: #0a0a12;
   border: 0;
-  border-radius: 6px;
-  padding: 0 10px;
-  font-size: 12px;
+  border-radius: 8px;
+  padding: 0 14px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -90,21 +95,22 @@
 .lb__canvas {
   display: flex;
   flex-direction: column;
-  padding: 20px;
+  padding: 32px 40px;
+  min-width: 0;
 }
 
 .lb__toolbar {
   display: flex;
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: 10px;
+  margin-bottom: 24px;
 }
 .lb__reset, .lb__toggle-code {
   background: transparent;
   border: 1px solid var(--border);
   color: var(--text);
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: 12px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
   cursor: pointer;
 }
 .lb__reset:hover, .lb__toggle-code:hover {
@@ -116,68 +122,84 @@
   flex: 1;
   display: grid;
   place-items: center;
+  padding: 20px 0;
 }
 
 .lb__frame {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 48px 40px;
+  border-radius: var(--radius, 12px);
+  padding: 56px 48px;
   box-shadow: var(--accent-glow);
-  min-width: 280px;
+  min-width: 320px;
+  max-width: 560px;
   display: flex;
   justify-content: center;
+  align-items: center;
 }
 
 .lb__code {
-  margin-top: 20px;
-  background: rgba(0,0,0,0.35);
+  margin-top: 28px;
+  background: color-mix(in srgb, var(--bg) 70%, #000);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 12px 14px;
+  border-radius: 10px;
+  padding: 16px 18px;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 12px;
+  font-size: 13px;
+  line-height: 1.5;
   color: var(--text);
   overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .lb__inspector {
   border-left: 1px solid var(--border);
   background: var(--surface);
-  padding: 20px 14px;
+  padding: 28px 20px;
   overflow-y: auto;
 }
 
 .lb__section {
-  margin-bottom: 28px;
+  margin-bottom: 36px;
 }
 
 .lb__controls {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
 }
 
 .lb__control {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 12px;
+  gap: 6px;
+  font-size: 13px;
   color: var(--muted);
+}
+.lb__control span {
+  font-weight: 500;
+  color: var(--text);
+  opacity: 0.85;
 }
 .lb__control input[type="text"],
 .lb__control input[type="number"],
 .lb__control select {
-  background: rgba(0,0,0,0.25);
+  background: color-mix(in srgb, var(--bg) 50%, transparent);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   color: var(--text);
-  padding: 6px 8px;
-  font-size: 13px;
+  padding: 8px 10px;
+  font-size: 14px;
+}
+.lb__control input:focus,
+.lb__control select:focus {
+  outline: none;
+  border-color: var(--accent);
 }
 .lb__control input[type="checkbox"] {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   accent-color: var(--accent);
 }
 
@@ -185,45 +207,61 @@
 .lb__tokens {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 12px;
 }
 
 .lb__polaroid {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
 }
 
 .lb__swatch {
-  height: 48px;
+  height: 56px;
   width: 100%;
 }
 
 .lb__polaroid-body {
-  padding: 8px;
+  padding: 10px 10px 12px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .lb__token-name {
   font-size: 10px;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   color: var(--muted);
+  font-weight: 500;
 }
 
 .lb__token-input {
   background: transparent;
   border: 0;
   color: var(--text);
-  font-size: 11px;
+  font-size: 12px;
   font-family: ui-monospace, monospace;
   padding: 0;
   width: 100%;
 }
 .lb__token-input:focus {
   outline: none;
+}
+
+/* Improve contrast on dark surfaces */
+.lb {
+  --text: #f2f2f7;
+  --muted: #a1a1aa;
+}
+
+@media (max-width: 1100px) {
+  .lb {
+    grid-template-columns: 200px 1fr;
+  }
+  .lb__inspector {
+    display: none;
+  }
 }
