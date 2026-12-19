@@ -87,11 +87,14 @@ const COMPONENTS = [
     id: 'card',
     name: 'Card',
     component: Card,
-    defaults: { title: 'Project', subtitle: 'Updated today', children: 'Surface content' },
+    defaults: { variant: 'basic', title: 'Project', subtitle: 'Updated today', children: 'Surface content' },
     controls: [
+      { key: 'variant', type: 'select', options: ['basic', 'media', 'cta', 'media-cta'] },
       { key: 'title', type: 'text' },
       { key: 'subtitle', type: 'text' },
       { key: 'children', type: 'text', label: 'Body' },
+      { key: 'image', type: 'text', label: 'Image URL' },
+      { key: 'cta', type: 'text', label: 'Button label' },
     ],
   },
   {
