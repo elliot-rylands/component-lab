@@ -171,3 +171,20 @@
 .lb__polaroid-body { padding: 8px; display: flex; flex-direction: column; gap: 4px; }
 .lb__token-name { font-size: 9px; text-transform: uppercase; color: var(--muted); }
 .lb__token-input { background: transparent; border: 0; color: var(--text); font-size: 11px; font-family: ui-monospace, monospace; width: 100%; }
+
+.lb__code-panel {
+  position: relative;
+  max-height: none !important;
+}
+.lb__code-handle {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  right: 0;
+  height: 8px;
+  cursor: ns-resize;
+  z-index: 2;
+}
+.lb__code-handle:hover {
+  background: color-mix(in srgb, var(--accent) 40%, transparent);
+}

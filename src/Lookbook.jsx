@@ -164,6 +164,7 @@ export default function Lookbook() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [inspectorOpen, setInspectorOpen] = useState(true);
   const [codeOpen, setCodeOpen] = useState(true);
+  const [codeHeight, setCodeHeight] = useState(180);
 
   const comp = COMPONENTS.find((c) => c.id === activeId) ?? COMPONENTS[0];
   const Active = comp.component;
@@ -203,6 +204,21 @@ export default function Lookbook() {
     PATTERNS[id] = { name: newPatternName, tokens: { ...tokens } };
     setPatternId(id);
     setNewPatternName('');
+  }
+
+  function onCodeDrag(e) {
+    const startY = e.clientY;
+    const startH = codeHeight;
+    function move(ev) {
+      const delta = startY - ev.clientY;
+      setCodeHeight(Math.max(80, Math.min(420, startH + delta)));
+    }
+    function up() {
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseup', up);
+    }
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', up);
   }
 
   return (
@@ -268,7 +284,8 @@ export default function Lookbook() {
             />
           </div>
         </div>
-        <div className={`lb__code-panel ${codeOpen ? '' : 'is-collapsed'}`}>
+        <div className={`lb__code-panel ${codeOpen ? '' : 'is-collapsed'}`} style={{ height: codeOpen ? codeHeight : 36 }}>
+          <div className="lb__code-handle" onMouseDown={onCodeDrag} />
           <div className="lb__code-header">
             <span>Code</span>
             <button onClick={() => setCodeOpen((o) => !o)}>{codeOpen ? '▼' : '▲'}</button>
