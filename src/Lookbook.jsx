@@ -7,6 +7,11 @@ import Textarea from './components/Textarea';
 import Select from './components/Select';
 import Card from './components/Card';
 import Toggle from './components/Toggle';
+import Avatar from './components/Avatar';
+import Tag from './components/Tag';
+import Radio from './components/Radio';
+import Slider from './components/Slider';
+import Progress from './components/Progress';
 import './Lookbook.css';
 
 const COMPONENTS = [
@@ -60,7 +65,32 @@ const COMPONENTS = [
     { key: 'supportingText', type: 'text' },
     { key: 'checked', type: 'checkbox' },
   ]},
-];
+
+  { id: 'avatar', name: 'Avatar', component: Avatar, defaults: { name: 'ER', size: 'md' }, controls: [
+    { key: 'name', type: 'text' },
+    { key: 'size', type: 'select', options: ['sm', 'md', 'lg', 'xl'] },
+    { key: 'src', type: 'text', label: 'Image URL' },
+  ]},
+  { id: 'tag', name: 'Tag', component: Tag, defaults: { children: 'Design', color: 'primary' }, controls: [
+    { key: 'children', type: 'text', label: 'Text' },
+    { key: 'color', type: 'select', options: ['gray', 'primary', 'error', 'success'] },
+  ]},
+  { id: 'radio', name: 'Radio', component: Radio, defaults: { label: 'Option A', checked: true }, controls: [
+    { key: 'label', type: 'text' },
+    { key: 'checked', type: 'checkbox' },
+    { key: 'disabled', type: 'checkbox' },
+  ]},
+  { id: 'slider', name: 'Slider', component: Slider, defaults: { label: 'Volume', value: 60 }, controls: [
+    { key: 'label', type: 'text' },
+    { key: 'value', type: 'number' },
+    { key: 'min', type: 'number' },
+    { key: 'max', type: 'number' },
+  ]},
+  { id: 'progress', name: 'Progress', component: Progress, defaults: { label: 'Uploading', value: 45 }, controls: [
+    { key: 'label', type: 'text' },
+    { key: 'value', type: 'number' },
+    { key: 'max', type: 'number' },
+  ]},];
 
 const PATTERNS = {
   cover: { name: 'Cover', tokens: { '--bg': '#0a0a12', '--surface': '#161622', '--border': 'rgba(255,255,255,0.12)', '--text': '#f2f2f7', '--muted': '#a1a1aa', '--accent': '#a78bfa', '--accent-glow': '0 0 24px rgba(167,139,250,0.45)', '--primary': '#a78bfa', '--radius': '12px' } },
@@ -170,7 +200,7 @@ export default function Lookbook() {
           <div className="lb__frame">
             <Active
               {...props}
-              onChange={activeId === 'checkbox' || activeId === 'toggle' ? (e) => updateProp('checked', e.target.checked) : undefined}
+              onChange={['checkbox','toggle','slider','radio'].includes(activeId) ? (e) => updateProp(activeId === 'slider' ? 'value' : 'checked', activeId === 'slider' ? Number(e.target.value) : e.target.checked) : undefined}
             />
           </div>
         </div>

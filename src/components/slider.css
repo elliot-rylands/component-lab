@@ -1,0 +1,4 @@
+.slider { display: flex; align-items: center; gap: 12px; }
+.slider__label { font-size: 14px; color: var(--text, var(--gray-700)); }
+.slider input[type="range"] { flex: 1; accent-color: var(--primary-600, #7f56d9); }
+.slider__value { font-size: 13px; color: var(--muted, var(--gray-600)); min-width: 28px; }

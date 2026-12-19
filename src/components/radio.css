@@ -1,0 +1,12 @@
+.radio { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.radio.is-disabled { opacity: 0.5; cursor: not-allowed; }
+.radio input { position: absolute; opacity: 0; }
+.radio__dot {
+  width: 18px; height: 18px; border: 1.5px solid var(--gray-300); border-radius: 999px;
+  display: grid; place-items: center;
+}
+.radio input:checked + .radio__dot { border-color: var(--primary-600); }
+.radio input:checked + .radio__dot::after {
+  content: ''; width: 8px; height: 8px; background: var(--primary-600); border-radius: 999px;
+}
+.radio__label { font-size: 14px; color: var(--text, var(--gray-700)); }
