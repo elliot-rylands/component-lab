@@ -1,0 +1,132 @@
+.lb {
+  display: grid;
+  grid-template-columns: 240px 1fr 320px;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.lb__sidebar {
+  border-right: 1px solid var(--border);
+  padding: 24px 16px;
+  background: var(--surface);
+}
+
+.lb__eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.lb__title {
+  margin: 4px 0 24px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.lb__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lb__nav-item {
+  text-align: left;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.lb__nav-item:hover {
+  background: rgba(255,255,255,0.04);
+}
+
+.lb__nav-item.is-active {
+  background: rgba(167, 139, 250, 0.12);
+  color: var(--accent);
+}
+
+.lb__presets {
+  margin-top: 32px;
+}
+
+.lb__label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+.lb__preset {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 10px;
+  border-radius: 6px;
+  margin-bottom: 4px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.lb__preset.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.lb__canvas {
+  display: grid;
+  place-items: center;
+  padding: 48px;
+}
+
+.lb__stage {
+  width: 100%;
+  max-width: 560px;
+}
+
+.lb__frame {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 48px 32px;
+  box-shadow: var(--glow);
+  display: flex;
+  justify-content: center;
+}
+
+.lb__inspector {
+  border-left: 1px solid var(--border);
+  background: var(--surface);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.lb__editor {
+  width: 100%;
+  background: rgba(0,0,0,0.3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  padding: 10px;
+  resize: vertical;
+}
+
+.lb__editor:focus {
+  outline: none;
+  border-color: var(--accent);
+}
