@@ -60,10 +60,10 @@
 .checkbox__label {
   font-size: 14px;
   font-weight: 500;
-  color: var(--gray-700);
+  color: var(--text, var(--gray-700));
 }
 
 .checkbox__supporting {
   font-size: 13px;
-  color: var(--gray-600);
+  color: var(--muted, var(--gray-600));
 }

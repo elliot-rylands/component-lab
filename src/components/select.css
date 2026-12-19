@@ -7,7 +7,7 @@
 .select__label {
   font-size: 14px;
   font-weight: 500;
-  color: var(--gray-700);
+  color: var(--text, var(--gray-700));
 }
 .select {
   width: 100%;
@@ -38,5 +38,5 @@
 .select--lg { height: 44px; padding: 0 40px 0 16px; font-size: 16px; }
 .select--error { border-color: var(--error-300); }
 .select--error:focus { box-shadow: var(--focus-ring-error); }
-.select__hint { font-size: 12px; color: var(--gray-600); }
+.select__hint { font-size: 12px; color: var(--muted, var(--gray-600)); }
 .select__hint--error { color: var(--error-600); }

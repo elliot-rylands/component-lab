@@ -4,7 +4,7 @@
   gap: 12px;
   cursor: pointer;
   user-select: none;
-  color: var(--gray-700);
+  color: var(--text, var(--gray-700));
 }
 
 .toggle[data-disabled='true'] {
@@ -103,12 +103,12 @@
   font-size: var(--text-sm);
   line-height: var(--text-sm-lh);
   font-weight: 500;
-  color: var(--gray-700);
+  color: var(--text, var(--gray-700));
 }
 
 .toggle__supporting {
   font-size: var(--text-sm);
   line-height: var(--text-sm-lh);
   font-weight: 400;
-  color: var(--gray-600);
+  color: var(--muted, var(--gray-600));
 }

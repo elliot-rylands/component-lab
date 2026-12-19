@@ -17,7 +17,7 @@
 .card__subtitle {
   margin: 0;
   font-size: 14px;
-  color: var(--gray-600);
+  color: var(--muted, var(--gray-600));
 }
 .card__body {
   padding: 16px 20px;
